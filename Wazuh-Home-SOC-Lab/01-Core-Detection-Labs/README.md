@@ -24,7 +24,8 @@ The curriculum is structured into **two primary pillars**:
     ├── 13-Golden-Ticket-TGT-Forgery-and-DCSync/
     ├── 14-Silver-Ticket-TGS-Forgery-and-SPN-Stealth/
     ├── 15-LSASS-Ticket-Stealing-and-Memory-Dumping/
-    └── 16-Unconstrained-Delegation-and-PrinterBug/
+    ├── 16-Unconstrained-Delegation-and-PrinterBug/
+    └── 17-Constrained-Delegation-S4U2Self-and-S4U2Proxy/
 ```
 
 ---
@@ -60,6 +61,7 @@ Advanced Active Directory authentication security: dissecting Kerberos protocol 
 | **14** | [Silver Ticket & SPN Stealth](02-Kerberos-Attacks-and-Defense-Labs/14-Silver-Ticket-TGS-Forgery-and-SPN-Stealth/) | Machine/service account hash harvesting, offline TGS forgery, zero-DC KDC evasion, SMB lateral movement, Event 7045 & Sysmon Event 1 | 4720, 4728, 4624, 4672, 7045, Sysmon 1 | T1558.002, T1021.002 |
 | **15** | [LSASS Ticket Stealing & Memory Dumping](02-Kerberos-Attacks-and-Defense-Labs/15-LSASS-Ticket-Stealing-and-Memory-Dumping/) | Endpoint process handle abuse (`OpenProcess`), Sysmon Event 10/11, 775-hit alert fatigue triage, and Rules 100103/100127–100129 | Sysmon 10, 11 | T1003.001, T1558 |
 | **16** | [Unconstrained Delegation & PrinterBug](02-Kerberos-Attacks-and-Defense-Labs/16-Unconstrained-Delegation-and-PrinterBug/) | Unconstrained Delegation (`TRUSTED_FOR_DELEGATION`), PrinterBug/DFSCoerce DC TGT theft, DCSync, and Rules 100130/100131 | 4742, 4624, 4662 | T1558 |
+| **17** | [Constrained Delegation (`S4U2Self` / `S4U2Proxy`)](02-Kerberos-Attacks-and-Defense-Labs/17-Constrained-Delegation-S4U2Self-and-S4U2Proxy/) | Protocol transition (`S4U2Self` + `S4U2Proxy`) impersonating `Administrator`, `smbexec` SYSTEM shell, and Rules 100133–100135 | 4769, 4738, 5136, 7045 | T1134.001, T1550.003 |
 
 ---
 

@@ -41,12 +41,15 @@ The rule pack that ships these rules to the manager lives in the goals workspace
 | [100129](Rule-100129-LSASS-Memory-Dump-or-Kerberos-Ticket-File-Created.md) | 13 | Sysmon 11 | CRITICAL: LSASS Memory Dump or Kerberos Ticket File Written to Disk | **TESTED** | Lab 15 |
 | [100130](Rule-100130-Unconstrained-Delegation-Enabled.md) | 12 | 4742 | Computer account configured with Unconstrained Delegation (`%%2093`) | **TESTED** | Lab 16 |
 | [100131](Rule-100131-DC-Machine-Account-Non-DC-Logon.md) | 12 | 4624 | Domain Controller machine account (`WIN-SOCLAB$`) logged on from non-DC IP | **TESTED** | Lab 16 |
+| [100133](Rule-100133-Constrained-Delegation-S4U2Self.md) | 13 | 4769 | Kerberos S4U2Self: `svc-deleg` requesting TGS for delegation | **TESTED** | Lab 17 |
+| [100134](Rule-100134-Delegation-Armed-svc-deleg.md) | 12 | 4738 / 5136 | Constrained Delegation armed on `svc-deleg` | **TESTED** | Lab 17 |
+| [100135](Rule-100135-Smbexec-COMSPEC-Service-Install.md) | 13 | 7045 | `smbexec`-style COMSPEC service install | **TESTED** | Lab 17 |
 
 **Status meanings:**
 - **TESTED** — the rule fired on a generated event in the lab, and the alert was observed in Threat Hunting. The file records when and what fired.
 - **UNTESTED** — the rule is written from Wazuh's documented syntax and has not been run in the lab yet. The file carries a test plan, not test evidence. Do not treat it as verified detection.
 
-**Count:** 27 custom rules — 20 tested, 7 untested.
+**Count:** 30 custom rules — 23 tested, 7 untested.
 
 ---
 
