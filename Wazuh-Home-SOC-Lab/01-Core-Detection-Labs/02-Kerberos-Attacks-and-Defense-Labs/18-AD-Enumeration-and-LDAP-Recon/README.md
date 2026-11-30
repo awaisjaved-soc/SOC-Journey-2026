@@ -33,7 +33,7 @@ This lab demonstrates realistic AD enumeration from **Kali Linux** (`ldapsearch`
 
 ### 1.1 Create Low-Privilege Employee Account
 ```powershell
-New-ADUser -Name "emp.recon" -SamAccountName "emp.recon" -UserPrincipalName "emp.recon@soclab.local" -AccountPassword (ConvertTo-SecureString "Pass123!" -AsPlainText -Force) -Enabled $true -PasswordNeverExpires $true
+New-ADUser -Name "emp.recon" -SamAccountName "emp.recon" -UserPrincipalName "emp.recon@soclab.local" -AccountPassword (ConvertTo-SecureString "" -AsPlainText -Force) -Enabled $true -PasswordNeverExpires $true
 Get-ADPrincipalGroupMembership emp.recon | Select-Object Name
 ```
 ![Create low-priv user emp.recon](screenshots/a.png)
