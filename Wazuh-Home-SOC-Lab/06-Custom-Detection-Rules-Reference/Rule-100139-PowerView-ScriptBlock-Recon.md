@@ -7,6 +7,11 @@
 ## Purpose
 Detects PowerView-style AD enumeration cmdlets (`Get-NetUser`, `Get-NetComputer`, `Get-DomainTrust`, etc.) inside PowerShell ScriptBlock Logging (Event ID `4104`).
 
+## Troubleshooting & Fixes Applied in Lab 18
+1. **Event 4104 not logging:** Enabled `EnableScriptBlockLogging = 1` under `HKLM:\SOFTWARE\Policies\Microsoft\Windows\PowerShell\ScriptBlockLogging` and launched a **new** PowerShell process so the policy took effect.
+2. **Missing log channel:** Added `<location>Microsoft-Windows-PowerShell/Operational</location>` (`eventchannel`) to `C:\Program Files (x86)\ossec-agent\ossec.conf`.
+3. **Parent SID mismatch:** Changed `<if_sid>60103</if_sid>` to `<if_group>windows</if_group>`.
+
 ## XML Definition
 ```xml
 <rule id="100139" level="12">
@@ -21,3 +26,7 @@ Detects PowerView-style AD enumeration cmdlets (`Get-NetUser`, `Get-NetComputer`
   <group>ad_enumeration,recon,</group>
 </rule>
 ```
+
+## Live Test Evidence (Wazuh SIEM)
+![Wazuh 100139 alerts](../01-Core-Detection-Labs/02-Kerberos-Attacks-and-Defense-Labs/18-AD-Enumeration-and-LDAP-Recon/screenshots/Screenshot_31.png)
+![Wazuh 100139 document details](../01-Core-Detection-Labs/02-Kerberos-Attacks-and-Defense-Labs/18-AD-Enumeration-and-LDAP-Recon/screenshots/Screenshot_34.png)

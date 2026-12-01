@@ -5,7 +5,7 @@
 - **MITRE ATT&CK:** `T1087.002`, `T1069.002`
 
 ## Purpose
-Detects execution of native Windows AD enumeration binaries (`net.exe`, `nltest.exe`, `dsquery.exe`, `dsget.exe`, `adfind.exe`) with domain/delegation/SPN recon arguments.
+Detects execution of native Windows AD enumeration binaries (`net.exe`, `nltest.exe`, `dsquery.exe`, `dsget.exe`, `adfind.exe`) with domain/delegation/SPN recon arguments via Sysmon Event ID `1`.
 
 ## XML Definition
 ```xml
@@ -21,3 +21,7 @@ Detects execution of native Windows AD enumeration binaries (`net.exe`, `nltest.
   <group>ad_enumeration,recon,</group>
 </rule>
 ```
+
+## Live Test Evidence (Wazuh SIEM)
+![Wazuh 100137 alerts](../01-Core-Detection-Labs/02-Kerberos-Attacks-and-Defense-Labs/18-AD-Enumeration-and-LDAP-Recon/screenshots/Screenshot_28.png)
+![Wazuh 100137 dsquery document details](../01-Core-Detection-Labs/02-Kerberos-Attacks-and-Defense-Labs/18-AD-Enumeration-and-LDAP-Recon/screenshots/Screenshot_30.png)
