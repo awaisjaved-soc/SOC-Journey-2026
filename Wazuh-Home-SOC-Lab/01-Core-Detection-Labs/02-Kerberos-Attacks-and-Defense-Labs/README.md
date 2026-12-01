@@ -25,7 +25,8 @@ This master series documents the complete theory, red-team exploitation mechanic
 ├── 14-Silver-Ticket-TGS-Forgery-and-SPN-Stealth/        # MITRE T1558.002 & T1021.002 — Offline TGS Forgery & SCM Service Exec
 ├── 15-LSASS-Ticket-Stealing-and-Memory-Dumping/         # MITRE T1003.001 & T1558 — ProcessAccess Handle Telemetry & Tuning
 ├── 16-Unconstrained-Delegation-and-PrinterBug/        # MITRE T1558 — Coerced DC TGT Theft & Rules 100130/100131
-└── 17-Constrained-Delegation-S4U2Self-and-S4U2Proxy/  # MITRE T1134.001 — S4U Impersonation & Rules 100133–100135
+├── 17-Constrained-Delegation-S4U2Self-and-S4U2Proxy/  # MITRE T1134.001 — S4U Impersonation & Rules 100133–100135
+└── 18-AD-Enumeration-and-LDAP-Recon/                  # MITRE T1087.002 — LDAP Recon, PowerView & Rules 100136–100139
 ```
 
 | # | Lab | Attack Vector | Key Telemetry Signature | Primary SIEM Rule | MITRE ATT&CK |
@@ -40,6 +41,7 @@ This master series documents the complete theory, red-team exploitation mechanic
 | **15** | [LSASS Ticket Stealing & Memory Dumping](15-LSASS-Ticket-Stealing-and-Memory-Dumping/) | Endpoint process handle abuse (`OpenProcess`) targeting in-memory Kerberos tickets (`lsass.exe`) | Sysmon Event 10 (`TargetImage: lsass.exe`) + Rule 100127 noise suppression filter | Rules 100103, 100127, 100128, 100129 | **T1003.001** / **T1558** |
 | **16** | [Unconstrained Delegation & PrinterBug](16-Unconstrained-Delegation-and-PrinterBug/) | Coercing DC machine account (`WIN-SOCLAB$`) to authenticate to a delegated host (`FAKE-SRV$`), capturing DC TGT & DCSync | Event 4742 (`%%2093`) + Event 4624 (`WIN-SOCLAB$` non-DC IP) + Event 4662 | Rules 100130, 100131, 100123 | **T1558** |
 | **17** | [Constrained Delegation (`S4U2Self` / `S4U2Proxy`)](17-Constrained-Delegation-S4U2Self-and-S4U2Proxy/) | Abusing `msDS-AllowedToDelegateTo` + `TrustedToAuthForDelegation` via `impacket-getST` to impersonate `Administrator` | Event 4769 (`svc-deleg`) + Event 4738/5136 + Event 7045 (`smbexec`) | Rules 100133, 100134, 100135 | **T1134.001** / **T1550.003** |
+| **18** | [AD Enumeration & LDAP Recon](18-AD-Enumeration-and-LDAP-Recon/) | Low-priv AD recon via `ldapsearch`, `netexec`, `bloodhound-python`, `dsquery`, and `PowerView` | Event 1644 (LDAP) + Sysmon 1 (`net`/`nltest`/`dsquery`) + Event 4104 (`PowerView`) | Rules 100136, 100137, 100138, 100139 | **T1087.002** / **T1069.002** |
 
 ---
 
