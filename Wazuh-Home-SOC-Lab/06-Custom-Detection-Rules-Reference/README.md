@@ -46,14 +46,13 @@ The rule pack that ships these rules to the manager lives in the goals workspace
 | [100135](Rule-100135-Smbexec-COMSPEC-Service-Install.md) | 13 | 7045 | `smbexec`-style COMSPEC service install | **TESTED** | Lab 17 |
 | [100136](Rule-100136-Sensitive-LDAP-Search-Filter.md) | 12 | 1644 | Sensitive LDAP search filter (`servicePrincipalName`, delegation) | **TESTED** | Lab 18 |
 | [100137](Rule-100137-Native-AD-Recon-CLI.md) | 10 | Sysmon 1 | Native Windows AD recon CLI (`net`, `nltest`, `dsquery`) | **TESTED** | Lab 18 |
-| [100138](Rule-100138-BloodHound-SharpHound-Artifact.md) | 13 | Sysmon 11 | BloodHound / SharpHound / AdFind artifact created on disk | UNTESTED | Lab 18 |
 | [100139](Rule-100139-PowerView-ScriptBlock-Recon.md) | 12 | 4104 | PowerView-style AD enumeration cmdlets in PowerShell ScriptBlock | **TESTED** | Lab 18 |
 
 **Status meanings:**
 - **TESTED** — the rule fired on a generated event in the lab, and the alert was observed in Threat Hunting. The file records when and what fired.
 - **UNTESTED** — the rule is written from Wazuh's documented syntax and has not been run in the lab yet. The file carries a test plan, not test evidence. Do not treat it as verified detection.
 
-**Count:** 34 custom rules — 26 tested, 8 untested.
+**Count:** 33 custom rules — 26 tested, 7 untested.
 
 ---
 
