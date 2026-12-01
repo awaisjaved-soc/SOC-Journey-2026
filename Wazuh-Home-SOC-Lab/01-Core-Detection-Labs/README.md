@@ -63,6 +63,7 @@ Advanced Active Directory authentication security: dissecting Kerberos protocol 
 | **15** | [LSASS Ticket Stealing & Memory Dumping](02-Kerberos-Attacks-and-Defense-Labs/15-LSASS-Ticket-Stealing-and-Memory-Dumping/) | Endpoint process handle abuse (`OpenProcess`), Sysmon Event 10/11, 775-hit alert fatigue triage, and Rules 100103/100127–100129 | Sysmon 10, 11 | T1003.001, T1558 |
 | **16** | [Unconstrained Delegation & PrinterBug](02-Kerberos-Attacks-and-Defense-Labs/16-Unconstrained-Delegation-and-PrinterBug/) | Unconstrained Delegation (`TRUSTED_FOR_DELEGATION`), PrinterBug/DFSCoerce DC TGT theft, DCSync, and Rules 100130/100131 | 4742, 4624, 4662 | T1558 |
 | **17** | [Constrained Delegation (`S4U2Self` / `S4U2Proxy`)](02-Kerberos-Attacks-and-Defense-Labs/17-Constrained-Delegation-S4U2Self-and-S4U2Proxy/) | Protocol transition (`S4U2Self` + `S4U2Proxy`) impersonating `Administrator`, `smbexec` SYSTEM shell, and Rules 100133–100135 | 4769, 4738, 5136, 7045 | T1134.001, T1550.003 |
+| **18** | [AD Enumeration & LDAP Recon](02-Kerberos-Attacks-and-Defense-Labs/18-AD-Enumeration-and-LDAP-Recon/) | Low-priv AD recon (`ldapsearch`, `netexec`, `bloodhound-python`, `dsquery`, `PowerView`) and Rules 100136–100139 | 1644, Sysmon 1, 4104, 4769 | T1087.002, T1069.002 |
 
 ---
 
