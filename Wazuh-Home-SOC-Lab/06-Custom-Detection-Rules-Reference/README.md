@@ -44,10 +44,10 @@ The rule pack that ships these rules to the manager lives in the goals workspace
 | [100133](Rule-100133-Constrained-Delegation-S4U2Self.md) | 13 | 4769 | Kerberos S4U2Self: `svc-deleg` requesting TGS for delegation | **TESTED** | Lab 17 |
 | [100134](Rule-100134-Delegation-Armed-svc-deleg.md) | 12 | 4738 / 5136 | Constrained Delegation armed on `svc-deleg` | **TESTED** | Lab 17 |
 | [100135](Rule-100135-Smbexec-COMSPEC-Service-Install.md) | 13 | 7045 | `smbexec`-style COMSPEC service install | **TESTED** | Lab 17 |
-| 100136 | 12 | 1644 | Sensitive LDAP search filter (`servicePrincipalName`, delegation) | **TESTED** | Lab 18 |
-| 100137 | 10 | Sysmon 1 | Native Windows AD recon CLI (`net`, `nltest`, `dsquery`) | **TESTED** | Lab 18 |
-| 100138 | 13 | Sysmon 11 | BloodHound / SharpHound / AdFind artifact created on disk | UNTESTED | Lab 18 |
-| 100139 | 12 | 4104 | PowerView-style AD enumeration cmdlets in PowerShell ScriptBlock | **TESTED** | Lab 18 |
+| [100136](Rule-100136-Sensitive-LDAP-Search-Filter.md) | 12 | 1644 | Sensitive LDAP search filter (`servicePrincipalName`, delegation) | **TESTED** | Lab 18 |
+| [100137](Rule-100137-Native-AD-Recon-CLI.md) | 10 | Sysmon 1 | Native Windows AD recon CLI (`net`, `nltest`, `dsquery`) | **TESTED** | Lab 18 |
+| [100138](Rule-100138-BloodHound-SharpHound-Artifact.md) | 13 | Sysmon 11 | BloodHound / SharpHound / AdFind artifact created on disk | UNTESTED | Lab 18 |
+| [100139](Rule-100139-PowerView-ScriptBlock-Recon.md) | 12 | 4104 | PowerView-style AD enumeration cmdlets in PowerShell ScriptBlock | **TESTED** | Lab 18 |
 
 **Status meanings:**
 - **TESTED** — the rule fired on a generated event in the lab, and the alert was observed in Threat Hunting. The file records when and what fired.

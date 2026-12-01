@@ -25,7 +25,8 @@ The curriculum is structured into **two primary pillars**:
     ├── 14-Silver-Ticket-TGS-Forgery-and-SPN-Stealth/
     ├── 15-LSASS-Ticket-Stealing-and-Memory-Dumping/
     ├── 16-Unconstrained-Delegation-and-PrinterBug/
-    └── 17-Constrained-Delegation-S4U2Self-and-S4U2Proxy/
+    ├── 17-Constrained-Delegation-S4U2Self-and-S4U2Proxy/
+    └── 18-AD-Enumeration-and-LDAP-Recon/
 ```
 
 ---
