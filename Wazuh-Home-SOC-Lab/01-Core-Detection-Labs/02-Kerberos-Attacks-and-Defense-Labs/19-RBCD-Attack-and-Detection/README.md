@@ -106,3 +106,22 @@ impacket-smbexec -k -no-pass -dc-ip 192.168.100.146 WIN-SOCLAB.soclab.local
 ![Wazuh 100140 RBCD Prep alert](screenshots/Screenshot_17.png)
 ![Wazuh 100140 details](screenshots/Screenshot_18.png)
 ![Wazuh 100140 document view](screenshots/Screenshot_19.png)
+
+---
+
+## Step 4: Remediation & Hardening
+1. **Restrict Machine Account Creation:** Set `ms-DS-MachineAccountQuota` to `0` at the domain level so non-IT users cannot create rogue computer accounts (`EVIL-PC$`).
+2. **Audit `WriteProperty` / `GenericWrite` ACLs:** Regularly review AD computer object permissions (especially on DCs and Tier-0 servers) using BloodHound and remove unnecessary write rights.
+3. **Protect High-Value Accounts:** Add administrative accounts to the **Protected Users** security group or enable *"Account is sensitive and cannot be delegated"* to block `S4U2Proxy` impersonation.
+
+---
+
+## Key Blue Team Takeaways
+- **Correlate the Full Chain:** Event `4741` (non-admin creating a computer account) is an early-warning signal (`Rule 100140`). When followed by `4768` (`EVIL-PC$`), `4769` (`0x17` S4U2Proxy), and `4662` (DCSync), it confirms an active RBCD compromise.
+- **Cleanup:**
+```powershell
+Remove-ADUser -Identity "rbcd.user" -Confirm:$false
+Remove-ADComputer -Identity "RBCD-SRV01" -Confirm:$false
+Remove-ADComputer -Identity "EVIL-PC" -Confirm:$false
+Set-ADComputer -Identity "WIN-SOCLAB" -Clear "msDS-AllowedToActOnBehalfOfOtherIdentity"
+```
