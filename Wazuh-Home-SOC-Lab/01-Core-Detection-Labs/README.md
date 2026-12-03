@@ -26,7 +26,8 @@ The curriculum is structured into **two primary pillars**:
     ├── 15-LSASS-Ticket-Stealing-and-Memory-Dumping/
     ├── 16-Unconstrained-Delegation-and-PrinterBug/
     ├── 17-Constrained-Delegation-S4U2Self-and-S4U2Proxy/
-    └── 18-AD-Enumeration-and-LDAP-Recon/
+    ├── 18-AD-Enumeration-and-LDAP-Recon/
+    └── 19-RBCD-Attack-and-Detection/
 ```
 
 ---
@@ -64,6 +65,7 @@ Advanced Active Directory authentication security: dissecting Kerberos protocol 
 | **16** | [Unconstrained Delegation & PrinterBug](02-Kerberos-Attacks-and-Defense-Labs/16-Unconstrained-Delegation-and-PrinterBug/) | Unconstrained Delegation (`TRUSTED_FOR_DELEGATION`), PrinterBug/DFSCoerce DC TGT theft, DCSync, and Rules 100130/100131 | 4742, 4624, 4662 | T1558 |
 | **17** | [Constrained Delegation (`S4U2Self` / `S4U2Proxy`)](02-Kerberos-Attacks-and-Defense-Labs/17-Constrained-Delegation-S4U2Self-and-S4U2Proxy/) | Protocol transition (`S4U2Self` + `S4U2Proxy`) impersonating `Administrator`, `smbexec` SYSTEM shell, and Rules 100133–100135 | 4769, 4738, 5136, 7045 | T1134.001, T1550.003 |
 | **18** | [AD Enumeration & LDAP Recon](02-Kerberos-Attacks-and-Defense-Labs/18-AD-Enumeration-and-LDAP-Recon/) | Low-priv AD recon (`ldapsearch`, `netexec`, `bloodhound-python`, `dsquery`, `PowerView`) and Rules 100136–100139 | 1644, Sysmon 1, 4104, 4769 | T1087.002, T1069.002 |
+| **19** | [Resource-Based Constrained Delegation (RBCD)](02-Kerberos-Attacks-and-Defense-Labs/19-RBCD-Attack-and-Detection/) | Rogue machine account (`EVIL-PC$`) + `msDS-AllowedToActOnBehalfOfOtherIdentity` + `S4U2Proxy` DCSync/`SYSTEM` shell and Rule 100140 | 4741, 4768, 4769, 4624, 4662 | T1136.002, T1098, T1558 |
 
 ---
 

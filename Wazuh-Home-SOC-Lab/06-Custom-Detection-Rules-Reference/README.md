@@ -47,12 +47,13 @@ The rule pack that ships these rules to the manager lives in the goals workspace
 | [100136](Rule-100136-Sensitive-LDAP-Search-Filter.md) | 12 | 1644 | Sensitive LDAP search filter (`servicePrincipalName`, delegation) | **TESTED** | Lab 18 |
 | [100137](Rule-100137-Native-AD-Recon-CLI.md) | 10 | Sysmon 1 | Native Windows AD recon CLI (`net`, `nltest`, `dsquery`) | **TESTED** | Lab 18 |
 | [100139](Rule-100139-PowerView-ScriptBlock-Recon.md) | 12 | 4104 | PowerView-style AD enumeration cmdlets in PowerShell ScriptBlock | **TESTED** | Lab 18 |
+| [100140](Rule-100140-RBCD-Prep-Computer-Created.md) | 10 | 4741 | RBCD Prep: Computer account created by non-admin user | **TESTED** | Lab 19 |
 
 **Status meanings:**
 - **TESTED** — the rule fired on a generated event in the lab, and the alert was observed in Threat Hunting. The file records when and what fired.
 - **UNTESTED** — the rule is written from Wazuh's documented syntax and has not been run in the lab yet. The file carries a test plan, not test evidence. Do not treat it as verified detection.
 
-**Count:** 33 custom rules — 26 tested, 7 untested.
+**Count:** 34 custom rules — 27 tested, 7 untested.
 
 ---
 
