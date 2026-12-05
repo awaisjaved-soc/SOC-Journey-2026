@@ -4,7 +4,7 @@
 Unlike Unconstrained (Lab 16) and Constrained Delegation (Lab 17), **Resource-Based Constrained Delegation (RBCD)** shifts trust to the target resource itself. If a low-privilege user (`rbcd.user`) has `WriteProperty` or `GenericWrite` permissions over a computer object (`WIN-SOCLAB$`), they can:
 1. Create a rogue machine account (`EVIL-PC$`) using the default `ms-DS-MachineAccountQuota = 10`.
 2. Write `EVIL-PC$` into the target's `msDS-AllowedToActOnBehalfOfOtherIdentity` attribute.
-3. Abuse `S4U2Self` + `S4U2Proxy` to impersonate `Administrator` and gain **DCSync** + **`NT AUTHORITY\SYSTEM`** shell access.
+3. Abuse `S4U2Self` + `S4U2Proxy` to impersonate `Administrator` and gain **DCSync** + **`NT AUTHORITY\SYSTEM`** shell access...
 
 ---
 
