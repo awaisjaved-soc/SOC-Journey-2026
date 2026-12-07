@@ -203,6 +203,9 @@ Wazuh captured the `Administrator` network logon and `smbexec` service execution
 
 ---
 
+<img width="816" height="374" alt="asda" src="https://github.com/user-attachments/assets/4e23c542-9126-4f11-a90e-926f8f3adfe4" />
+
+
 ## 🔒 Defensive Remediation
 
 1. **Disable Protocol Transition (`TrustedToAuthForDelegation = $false`)** unless strictly required by a legacy application.
