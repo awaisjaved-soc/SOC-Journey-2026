@@ -6,7 +6,7 @@
 
 ## Overview
 
-In Active Directory environments, **Kerberoasting (MITRE ATT&CK T1558.003)** is one of the most effective post-exploitation lateral movement and privilege escalation techniques. Unlike AS-REP Roasting (which exploits accounts without pre-authentication), Kerberoasting can be executed by **any authenticated domain user** against **any account with a Service Principal Name (SPN)** registered.
+In Active Directory environments, **Kerberoasting (MITRE ATT&CK T1558.003)** is one of the most effective post-exploitation lateral movement and privilege escalation techniques. Unlike AS-REP Roasting (which exploits accounts without pre-authentication), .Kerberoasting can be executed by **any authenticated domain user** against **any account with a Service Principal Name (SPN)** registered.
 
 This lab documents the complete end-to-end attack chain, SIEM detection engineering, and incident containment against a Windows Server 2022 Domain Controller (`WIN-SOCLAB`) monitored by **Wazuh 4.14.5**.
 
