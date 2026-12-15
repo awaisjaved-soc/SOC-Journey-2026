@@ -18,7 +18,9 @@
 ![Focus](https://img.shields.io/badge/Focus-Blue%20Team-1f6feb?style=flat-square)
 ![Lab](https://img.shields.io/badge/Lab-Windows%20Server%202022%20AD-0078D4?style=flat-square&logo=windows&logoColor=white)
 ![SIEM](https://img.shields.io/badge/SIEM-Wazuh%204.14.5-1f6feb?style=flat-square)
-![Event IDs](https://img.shields.io/badge/Event%20IDs%20Analysed-90%2B-success?style=flat-square)
+![Custom Rules](https://img.shields.io/badge/Custom%20Wazuh%20Rules-35-blueviolet?style=flat-square)
+![Core Labs](https://img.shields.io/badge/Core%20SOC%20Labs-20-0969da?style=flat-square)
+![Event IDs](https://img.shields.io/badge/Event%20IDs%20Analysed-95%2B-success?style=flat-square)
 ![Status](https://img.shields.io/badge/Status-Open%20to%20SOC%20Roles-brightgreen?style=flat-square)
 
 </div>
@@ -44,11 +46,11 @@ I'm not just reading about detections. I'm **generating the events, finding them
 
 | # | Project | What it covers | Key skills |
 |---|---------|----------------|------------|
-| 1 | ### [🪟 Windows Event Logs Analysis](./Windows%20Event%20Logs%20analysis) | 90+ Windows Security event IDs across 8 categories, each with a lab, detection logic and SOC importance | Event log analysis, threat detection, Sysmon, Active Directory |
-| 2 | ### [🌐 Common Ports & Protocols](./Common-port-and-protocols) | Practical Wireshark and lab analysis of the protocols a SOC analyst sees every day | Packet analysis, Wireshark, Nmap, network forensics |
-| 3 | ### [📊 Web App Security Dashboard](./Web-App-Security-Dashboard) | A SOC-style monitoring dashboard I built for a live website to investigate its security and admin logs | Log investigation, brute-force detection, timeline analysis |
-| 4 | ### [🔀 TCP & UDP Explained](./tcp%20and%20udp%20explained) | Fundamentals of TCP and UDP behaviour, handshakes and traffic differences | Networking fundamentals |
-| 5 | ### [🏠 Wazuh Home SOC Lab](./Wazuh-Home-SOC-Lab) | Working SIEM: Wazuh 4.14.5 on Docker (Kali) monitoring a Windows Server 2022 DC — full install guide plus 4 detection labs, every alert triaged | SIEM deployment, detection engineering, alert triage, MITRE ATT&CK |
+| 1 | ### [🏠 Wazuh Home SOC Lab](./Wazuh-Home-SOC-Lab) | Full working SIEM (Wazuh 4.14.5 on Docker + Windows Server 2022 DC) — **20 Core Detection Labs** (AD, Kerberos & ACL Abuse), **27 Account Management Events**, **35 Custom Rules (`100100`–`100142`)**, Audit Policy setup, and **535 screenshots** | SIEM deployment, detection engineering, custom XML rules, FP tuning, alert triage, MITRE ATT&CK |
+| 2 | ### [🪟 Windows Event Logs Analysis](./Windows%20Event%20Logs%20analysis) | **95+ Windows Security & Sysmon Event IDs** across 8 categories, each with a lab, detection logic, and SOC response guidance | Event log analysis, threat detection, Sysmon, Active Directory |
+| 3 | ### [🌐 Common Ports & Protocols](./Common-port-and-protocols) | Practical Wireshark and lab analysis of 12 core protocols a SOC analyst investigates every day | Packet analysis, Wireshark, Nmap, network forensics |
+| 4 | ### [📊 Web App Security Dashboard](./Web-App-Security-Dashboard) | CX Arena SOC Dashboard (`v3.18`, 15 tabs + Electron desktop app) with MPIN/2FA, custom browser rules, and live Telegram/Discord alerting | Log investigation, brute-force detection, timeline & risk analysis |
+| 5 | ### [🔀 TCP & UDP Explained](./tcp%20and%20udp%20explained) | Fundamentals of TCP and UDP behaviour, handshakes, and traffic differences | Networking fundamentals |
 
 ---
 
@@ -106,22 +108,23 @@ A SOC-style monitoring dashboard I built for a tournament website, so I could in
 
 ---
 
-## 🏠 Project 5: Wazuh Home SOC Lab
+## 🏠 Flagship Project: Wazuh Home SOC Lab
 
-A complete working home SOC: **Wazuh 4.14.5 SIEM** (Docker, on Kali Linux) with a **Windows Server 2022 domain controller** enrolled as agent 001. I deployed the stack, attacked my own lab, and triaged every alert like an analyst on shift.
+A complete, live home SOC: **Wazuh 4.14.5 SIEM** (Docker on Kali Linux) monitoring a **Windows Server 2022 Active Directory Domain Controller** (`WIN-SOCLAB` / `soclab.local`) with Sysmon64, PowerShell ScriptBlock logging (`4104`), and full Windows Audit Policies enabled. Every attack is simulated end-to-end, verified in Wazuh, tuned against real false positives, and documented with **519 screenshots**.
 
-**Build guide:** [Installation & Configuration](./Wazuh-Home-SOC-Lab/00-Wazuh-SIEM-Installation-and-Configuration/) — every command explained (Docker, certificates, agent install, Kerberos, static IPs)
+| Section | Folder | What's Inside |
+|---------|--------|---------------|
+| ⚙️ Installation & Setup | [00 — Wazuh SIEM Installation & Config](./Wazuh-Home-SOC-Lab/00-Wazuh-SIEM-Installation-and-Configuration/) | Full A→Z Docker deployment on Kali, certs, Windows Server 2022 Agent `4.14.5`, Kerberos config, static IPs |
+| 🛡️ Core Detection Labs (20 Labs) | [01 — Core Detection Labs](./Wazuh-Home-SOC-Lab/01-Core-Detection-Labs/) | **7 Account Management & Triage Labs** (RDP, Priv Esc, Lifecycle, Brute Force, 5-Alert Chained Attack, Rogue Admin Purple Team, L1 Triage SOP) + **13 Kerberos & AD Attack/Defense Labs** (AS-REP Roasting, Kerberoasting, Password Spraying, Pass-the-Hash, Overpass-the-Hash, Golden Ticket & DCSync, Silver Ticket & PsExec, 4-Tier LSASS Memory Dumping, Unconstrained Delegation & PrinterBug, Constrained Delegation `S4U2Self`/`S4U2Proxy`, AD/LDAP Recon `1644`, RBCD, and Silent AD ACL `nTSecurityDescriptor` Abuse) |
+| 👤 Account Management (27/27) | [02 — Account Management 27 Events](./Wazuh-Home-SOC-Lab/02-Account-Management-27-Events/) | All 27 Windows Account Management Event IDs (`4720`–`4781`) tested in Wazuh with rule/level verdicts and 75 screenshots |
+| 🧩 Custom Rule Engineering | [03 — Custom Detection Rules](./Wazuh-Home-SOC-Lab/03-Custom-Detection-Rules/) | 5 hands-on rule-engineering & tuning labs: privileged group monitoring (`100105`), noisy rule tuning & SID `-500` rename-evasion fix (`100109`/`100110`), logon splitting (`100113`/`100114`), off-hours logons (`100115`/`100116`) |
+| 📋 Audit Policy Setup | [04 — Audit Policy Setup](./Wazuh-Home-SOC-Lab/04-Audit-Policy-Setup/) | Closing fresh Windows Server 2022 logging blind spots (`4688`, `4672`, Object Access, Firewall) with idempotent `auditpol` commands |
+| 🔐 Logon & Auth (5/14 Active) | [05 — Logon & Authentication 14 Events](./Wazuh-Home-SOC-Lab/05-Logon-and-Authentication-14-Events/) | Completed `4624`, `4625`, `4768`, `4769`, `4771` end-to-end in Wazuh; remaining 9 events actively in progress |
+| 📖 Custom Rules Reference | [06 — Custom Detection Rules Reference](./Wazuh-Home-SOC-Lab/06-Custom-Detection-Rules-Reference/) | **34 documented custom Wazuh rules (`100100`–`100140`)**, MITRE ATT&CK mappings, 4-Tier LSASS Defense Hierarchy, and Rule Shadowing Map |
 
-| Lab | Scenario | Key events |
-|-----|----------|------------|
-| [01 — RDP Logon Detection](./Wazuh-Home-SOC-Lab/01-RDP-Logon-Detection-4624-4625/) | RDP logons as a domain user, reading 4624/4625 like an analyst | 4624, 4625 |
-| [02 — Privilege Escalation](./Wazuh-Home-SOC-Lab/02-Privilege-Escalation-Detection-4728-4729/) | Account added to a privileged group, then removed | 4728, 4729 |
-| [03 — Account Lifecycle](./Wazuh-Home-SOC-Lab/03-Account-Lifecycle-Auditing-4720-to-4740/) | Create → disable → enable → delete, plus a real account lockout | 4720, 4725, 4722, 4726, 4740, 4767 |
-| [04 — Brute-Force Triage](./Wazuh-Home-SOC-Lab/04-Brute-Force-Mini-Incident-Triage/) | Failures → lockout → unlock → success, worked as a SOC case with a written verdict | 4625, 4740, 4767, 4624 |
+**Key Engineering Lessons:** Fixing a 775-hit `VBoxService.exe` LSASS false-positive storm without blinding real credential dumping (`100103` → `100127` → `100128` → `100129`), mapping Wazuh rule shadowing (`60141`, `60106`, `92653`, `60122`), fixing username-rename evasion with SID `-500`, and tuning Wazuh's own SCA `secedit` self-scan alerts (`92066`).
 
-**What it taught me:** pivoting investigations on source IP, telling false positives from real attacks (Wazuh flagged my own logon as possible pass-the-hash), finding a Kerberos 4771 logging blind spot, and tuning — the SIEM's own compliance scanner tripped its own detection rule.
-
-→ [**View full project**](./Wazuh-Home-SOC-Lab)
+→ [**Explore full Wazuh Home SOC Lab**](./Wazuh-Home-SOC-Lab)
 
 ---
 
@@ -140,14 +143,16 @@ A complete working home SOC: **Wazuh 4.14.5 SIEM** (Docker, on Kali Linux) with 
 
 ## 🗺️ Roadmap
 
-- [x] Networking and protocol labs
-- [x] Windows Event Log analysis (all 8 categories, including Sysmon)
-- [x] Web app log monitoring dashboard
-- [x] SIEM: Wazuh 4.14.5 home SOC lab (Docker + Windows Server 2022 agent, 4 detection labs triaged)
-- [ ] SIEM: Splunk, Snort
-- [ ] Custom Wazuh detection rules (1102 audit-log-cleared, louder 4728)
-- [ ] TryHackMe SOC path (SAL1 → SEC0 → SEC1)
-- [ ] Malware analysis basics
+- [x] Networking and 12 core protocol labs (Wireshark captures & attack notes)
+- [x] Windows Event Log analysis (95+ Event IDs across all 8 categories, including Sysmon)
+- [x] Web app SOC monitoring dashboard (CX Arena `v3.18` + Electron app)
+- [x] SIEM: Wazuh 4.14.5 Home SOC Lab (Docker + Windows Server 2022 DC + Sysmon64)
+- [x] 20 Core Detection Labs (Account Management, Chained Attacks, L1 Triage SOP, & 13 Kerberos/AD/ACL Attack & Defense Labs)
+- [x] 35 Custom Wazuh Detection & Tuning Rules (`100100`–`100142`) + Shadowing Map & 4-Tier LSASS Hierarchy
+- [x] All 27 Windows Account Management Events verified end-to-end in Wazuh
+- [ ] Complete remaining Logon & Authentication Events (`5/14` done) & pass all 95+ Windows/Sysmon events through Wazuh
+- [ ] Publish structured Medium / Dev.to technical blogs on Wazuh detection engineering
+- [ ] SIEM: Splunk, Snort & Malware analysis basics
 
 ---
 
