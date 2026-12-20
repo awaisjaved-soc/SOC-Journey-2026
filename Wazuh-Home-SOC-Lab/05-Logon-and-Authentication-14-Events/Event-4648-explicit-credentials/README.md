@@ -12,7 +12,7 @@ Explicit credentials were used in an attempt. Check the process and resulting lo
 |---|---|---|---|
 | Security | 100143 | 3 | Live alert |
 
-[Deployed custom XML](../../06-Custom-Detection-Rules-Reference/Phase-2-Authentication-Rules.md#rule-100143)
+[Deployed custom XML](../../06-Custom-Detection-Rules-Reference/Rule-100143-Explicit-Credentials-Logon.md)
 
 ## Generate the event
 

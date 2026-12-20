@@ -1,7 +1,0 @@
-<group name="windows,windows_security,">
-  <rule id="100144" level="3">
-    <if_sid>60103</if_sid>
-    <field name="win.system.eventID">^4776$</field>
-    <field name="win.eventdata.status">^0x0$</field>
-    <description>Windows NTLM credential validation succeeded</description>
-  </rule></group>

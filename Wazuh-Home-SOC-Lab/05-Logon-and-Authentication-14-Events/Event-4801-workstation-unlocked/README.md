@@ -12,7 +12,7 @@ An existing session unlocked. Compare the same host, logon ID and session ID wit
 |---|---|---|---|
 | Security | 100147 | 3 | Live after gap fixed |
 
-[Deployed custom XML](../../06-Custom-Detection-Rules-Reference/Phase-2-Authentication-Rules.md#rule-100147)
+[Deployed custom XML](../../06-Custom-Detection-Rules-Reference/Rule-100147-Workstation-Unlocked.md)
 
 ## Generate the event
 

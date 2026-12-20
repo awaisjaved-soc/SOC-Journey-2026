@@ -12,7 +12,7 @@ The validating host records the outcome. 0x0 is success. Verify the actual sessi
 |---|---|---|---|
 | Security | 100144 / 60104 | 3 / 5 | Live success and failure |
 
-[Deployed custom XML](../../06-Custom-Detection-Rules-Reference/Phase-2-Authentication-Rules.md#rule-100144)
+[Deployed custom XML](../../06-Custom-Detection-Rules-Reference/Rule-100144-NTLM-Credential-Validation-Success.md)
 
 ## Generate the event
 

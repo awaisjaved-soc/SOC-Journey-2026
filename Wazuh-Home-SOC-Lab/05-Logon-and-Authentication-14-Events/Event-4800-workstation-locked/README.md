@@ -12,7 +12,7 @@ Routine lock telemetry. Match host, logon ID and session ID to correlate an unlo
 |---|---|---|---|
 | Security | 100146 | 3 | Live after gap fixed |
 
-[Deployed custom XML](../../06-Custom-Detection-Rules-Reference/Phase-2-Authentication-Rules.md#rule-100146)
+[Deployed custom XML](../../06-Custom-Detection-Rules-Reference/Rule-100146-Workstation-Locked.md)
 
 ## Generate the event
 

@@ -60,4 +60,4 @@ Rule 100148 is replay-verified. Rule 100132 is still active and needs a verified
 - [Quick mapping worksheet](phase-2-mapping.pdf)
 - [Editable Markdown](phase-2-sheet.md)
 - [Detection commands](Detection-Commands.md)
-- [Deployed Phase 2 rules](../06-Custom-Detection-Rules-Reference/Phase-2-Authentication-Rules.md)
+- [Deployed Phase 2 rules](../06-Custom-Detection-Rules-Reference/README.md)

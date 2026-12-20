@@ -132,4 +132,4 @@ Add `targetUserName`, `logonType`, and `ipAddress` as Discover columns (via the 
 
 ## Phase 2 follow-up
 
-Rule 100116 records individual off-hours failures. A live Administrator RDP rights denial (0xc000015b) used Type 10. The alexrivera bad-password sequence used Type 3 and substatus 0xc000006a. Four same-account, same-source failures triggered 100148 in replay. An Administrator sample also passed replay with a synthetic account substitution. A single event is not a brute-force finding.
+Rule 100116 records individual off-hours failures. A live Administrator RDP rights denial (0xc000015b) used Type 10. The alexrivera bad-password sequence used Type 3 and substatus 0xc000006a. Four same-account, same-source failures triggered [100148](../../06-Custom-Detection-Rules-Reference/Rule-100148-Off-Hours-Password-Guessing.md) in replay. An Administrator sample also passed replay with a synthetic account substitution. A single event is not a brute-force finding.

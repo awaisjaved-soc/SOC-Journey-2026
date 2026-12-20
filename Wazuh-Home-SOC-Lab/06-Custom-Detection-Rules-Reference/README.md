@@ -48,12 +48,12 @@ The rule pack that ships these rules to the manager lives in the goals workspace
 | [100137](Rule-100137-Native-AD-Recon-CLI.md) | 10 | Sysmon 1 | Native Windows AD recon CLI (`net`, `nltest`, `dsquery`) | **TESTED** | Lab 18 |
 | [100139](Rule-100139-PowerView-ScriptBlock-Recon.md) | 12 | 4104 | PowerView-style AD enumeration cmdlets in PowerShell ScriptBlock | **TESTED** | Lab 18 |
 | [100140](Rule-100140-RBCD-Prep-Computer-Created.md) | 10 | 4741 | RBCD Prep: Computer account created by non-admin user | **TESTED** | Lab 19 |
-| [100143](Phase-2-Authentication-Rules.md#rule-100143) | 3 | 4648 | Explicit credential use | LIVE OBSERVED | Phase 2 |
-| [100144](Phase-2-Authentication-Rules.md#rule-100144) | 3 | 4776 | Successful NTLM validation | LIVE OBSERVED | Phase 2 |
-| [100145](Phase-2-Authentication-Rules.md#rule-100145) | 12 | 4624 | Off-hours built-in Administrator success | LIVE OBSERVED | Phase 2 |
-| [100146](Phase-2-Authentication-Rules.md#rule-100146) | 3 | 4800 | Workstation lock | LIVE OBSERVED | Phase 2 |
-| [100147](Phase-2-Authentication-Rules.md#rule-100147) | 3 | 4801 | Workstation unlock | LIVE OBSERVED | Phase 2 |
-| [100148](Phase-2-Authentication-Rules.md#rule-100148) | 11 | 4625 | Repeated off-hours bad-password failures | REPLAY VERIFIED | Phase 2 |
+| [100143](Rule-100143-Explicit-Credentials-Logon.md) | 3 | 4648 | Explicit credential use | LIVE OBSERVED | Phase 2 |
+| [100144](Rule-100144-NTLM-Credential-Validation-Success.md) | 3 | 4776 | Successful NTLM validation | LIVE OBSERVED | Phase 2 |
+| [100145](Rule-100145-Off-Hours-Administrator-Logon.md) | 12 | 4624 | Off-hours built-in Administrator success | LIVE OBSERVED | Phase 2 |
+| [100146](Rule-100146-Workstation-Locked.md) | 3 | 4800 | Workstation lock | LIVE OBSERVED | Phase 2 |
+| [100147](Rule-100147-Workstation-Unlocked.md) | 3 | 4801 | Workstation unlock | LIVE OBSERVED | Phase 2 |
+| [100148](Rule-100148-Off-Hours-Password-Guessing.md) | 11 | 4625 | Repeated off-hours bad-password failures | REPLAY VERIFIED | Phase 2 |
 
 **Status meanings:**
 - **TESTED** — the rule fired on a generated event in the lab, and the alert was observed in Threat Hunting. The file records when and what fired.

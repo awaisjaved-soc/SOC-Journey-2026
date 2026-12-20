@@ -207,4 +207,4 @@ Add `targetUserName`, `logonType`, and `ipAddress` as Discover columns (via the 
 
 ## Phase 2 follow-up
 
-Rule 100145 was confirmed in live off-hours Administrator success alerts. Type 2, 3 and 10 can be tracked in separate dashboard searches.
+[Rule 100145](../../06-Custom-Detection-Rules-Reference/Rule-100145-Off-Hours-Administrator-Logon.md) was confirmed in live off-hours Administrator success alerts. Type 2, 3 and 10 can be tracked in separate dashboard searches.

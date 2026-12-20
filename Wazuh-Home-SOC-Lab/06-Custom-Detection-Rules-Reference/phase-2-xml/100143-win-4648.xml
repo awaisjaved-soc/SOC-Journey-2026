@@ -1,6 +1,0 @@
-<group name="windows,windows_security,">
-  <rule id="100143" level="3">
-    <if_sid>60103</if_sid>
-    <field name="win.system.eventID">^4648$</field>
-    <description>Windows logon attempted using explicit credentials</description>
-  </rule></group>
