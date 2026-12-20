@@ -68,7 +68,7 @@ SID-based, rename-proof (the Lab 02 lesson): 100113 matches the `-500` RID, not 
 
 100113 catches the **Administrator account** only. It does **not** catch a normal account that happens to be a member of a privileged group — `svc-chain02` is in `Domain-Admins-Custom`, but its own SID ends in `-1141`, so 100113 will not fire for it and 100114 will (calling it "normal"). That is wrong for the chain scenario, and the reason is structural: **group membership is not a field on the 4624 event**. The event knows who logged on, not what groups they belong to.
 
-The proper fix is a correlation rule on **4672** (Special Privileges Assigned to New Logon): when a privileged-group member logs on, Windows fires 4672 with the same Logon ID. Chaining 4624 to a recent 4672 for the same Logon ID would catch every privileged logon, group membership included. That is the follow-up for this lab — it needs the 4672 rule ID verified first (Phase 2 sheet, still "verify in lab"), so it is not built here. Until then, 100113 means "the built-in Administrator logged on", and the README says so plainly.
+The proper fix is a correlation rule on **4672** (Special Privileges Assigned to New Logon): when a privileged-group member logs on, Windows fires 4672 with the same Logon ID. Chaining 4624 to a recent 4672 for the same Logon ID would catch every privileged logon, group membership included. Phase 2 observed 4672 under rule 67028. The correlation remains a follow-up. Until then, 100113 means "the built-in Administrator logged on", and the README says so plainly.
 
 ## Install
 

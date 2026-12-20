@@ -45,7 +45,7 @@ Type 9 is the legitimate admin pattern (RunAs as Administrator) and the attacker
 
 - **No parent, no shadowing.** Independent rule.
 - **Overlap note:** 100113/100114 cover logon types 2, 3, and 10 only — type 9 is outside their scope, so there is no conflict and no double-firing between this rule and the Lab 04 pair. A type-9 logon fires 100106; a type-2/3/10 logon fires 100113 or 100114.
-- **Related event:** 4648 (logon with explicit credentials) is the companion event to a type-9 4624 — it fires when the explicit credentials are used. The 4648 row in the Phase 2 sheet is still "verify in lab".
+- **Related event:** 4648 (logon with explicit credentials) is the companion event to a type-9 4624 — it fires when the explicit credentials are used. Phase 2 observed Event 4648 under custom rule 100143.
 
 ## Test evidence / test plan
 

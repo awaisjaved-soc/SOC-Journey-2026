@@ -17,10 +17,7 @@
 <rule id="100116" level="8">
   <if_sid>60122</if_sid>
   <time>5 pm - 8 am</time>
-  <description>Off-hours failed logon for $(win.eventdata.targetUserName) from ip:$(win.eventdata.ipAddress) - possible brute-force attempt</description>
-  <mitre>
-    <id>T1110</id>
-  </mitre>
+  <description>Off-hours failed logon for $(win.eventdata.targetUserName) from ip:$(win.eventdata.ipAddress)</description>
   <group>authentication_failed,</group>
 </rule>
 ```
@@ -86,3 +83,8 @@ rule.id: 100116
 ## MITRE ATT&CK
 
 **T1110 — Brute Force.** Repeated failed logons are password guessing in progress. The off-hours window is what makes this rule different from 60122: guessing at 3 AM means the attacker chose the hour when nobody is watching, and the level-8 alert says so.
+
+
+## Phase 2 follow-up
+
+Rule 100116 records individual off-hours failures. A live Administrator RDP rights denial (0xc000015b) used Type 10. The alexrivera bad-password sequence used Type 3 and substatus 0xc000006a. Four same-account, same-source failures triggered 100148 in replay. An Administrator sample also passed replay with a synthetic account substitution. A single event is not a brute-force finding.
