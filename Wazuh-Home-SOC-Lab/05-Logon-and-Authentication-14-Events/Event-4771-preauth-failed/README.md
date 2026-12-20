@@ -20,7 +20,7 @@ Event 4771 provides hexadecimal failure codes in the `FailureCode` or `Status` f
 | `0x18` | `KDC_ERR_PREAUTH_FAILED` | Bad password. The client attempted to authenticate with an invalid password. |
 | `0x12` | `KDC_ERR_CLIENT_REVOKED` | Client account is locked out, disabled, or expired. |
 | `0x17` | `KDC_ERR_KEY_EXPIRED` | User's password has expired. |
-| `0x25` | `KDC_ERR_PREAUTH_EXPIRED` | Time difference (clock skew) between DC and client exceeds 5 minutes. |
+| `0x25` | `KRB_AP_ERR_SKEW` | Time difference (clock skew) between DC and client exceeds 5 minutes. |
 | `0x6` | `KDC_ERR_C_PRINCIPAL_UNKNOWN` | Username does not exist in Active Directory. |
 
 ![Event Viewer 4771 General Tab](images/eventvwr-4771-general.png)
@@ -102,3 +102,8 @@ Get-WinEvent -FilterHashtable @{LogName='Security'; Id=4771} -MaxEvents 5 | ForE
 1. **Subcategory Dependency:** Event 4771 will **not** appear unless the **Audit Kerberos Authentication Service** subcategory is configured for `Failure`. Without this setting, attackers can spray Kerberos passwords without leaving a single 4771 entry on the DC.
 2. **Account Lockout Correlation:** When an attacker triggers multiple consecutive 4771s with `FailureCode: 0x18`, Active Directory threshold policies will trigger Event **4740** (Account Locked Out). Always correlate 4771 spikes with 4740 events.
 3. **4771 vs 4625:** 4771 is generated exclusively on Domain Controllers where the KDC resides. A 4625 failure can be logged on member servers, endpoints, and DCs depending on whether NTLM, RDP, or local authentication was attempted.
+
+
+## Phase 2 retained evidence
+
+The current manager retained Event 4771 record 15587 from 2026-12-07 13:00:01 UTC under rule 60104 at level 5. Its status was `0x25` (clock skew). The earlier `0x18` screenshot remains separate bad-password evidence. A 4771 event needs its failure code to distinguish these cases.
