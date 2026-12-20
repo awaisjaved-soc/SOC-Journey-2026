@@ -108,3 +108,8 @@ Get-WinEvent -FilterHashtable @{LogName='Security'; Id=4768} -MaxEvents 5 | ForE
 1. **PreAuthType 0 is the Golden Metric:** Normal Windows clients always submit a timestamp encrypted with the user's password hash (`PreAuthType = 2`). If `PreAuthType = 0` appears, that account is vulnerable to offline password cracking.
 2. **Audit Subcategory Required:** TGT issuance requires the **Audit Kerberos Authentication Service** subcategory to be set to `Success and Failure`. If disabled, 4768 will not be written to the Security log.
 3. **Correlate with 4769:** A legitimate user requests a TGT (4768) and then immediately requests service tickets (4769). An attacker conducting AS-REP Roasting requests a TGT with PreAuthType 0 and never requests a 4769 service ticket.
+
+
+## Phase 2 retained evidence
+
+The current manager retained Event 4768 record 41142 from 2026-12-19 23:38:51 UTC, with status `0x0` and custom rule 100117 at level 3. This documents successful TGT processing. Review the client and account context before escalation.
