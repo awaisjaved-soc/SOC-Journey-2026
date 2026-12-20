@@ -208,3 +208,27 @@ auditpol /get /subcategory:"Logon"
 ---
 
 *Part of [05-Logon-and-Authentication-14-Events](README.md).*
+
+
+## Phase 2 event filters
+
+| Event | Threat Hunting query |
+|---|---|
+| 4624 | `data.win.system.eventID: "4624"` |
+| 4625 | `data.win.system.eventID: "4625"` |
+| 4634 | `data.win.system.eventID: "4634"` |
+| 4647 | `data.win.system.eventID: "4647"` |
+| 4648 | `data.win.system.eventID: "4648"` |
+| 4672 | `data.win.system.eventID: "4672"` |
+| 4768 | `data.win.system.eventID: "4768"` |
+| 4769 | `data.win.system.eventID: "4769"` |
+| 4771 | `data.win.system.eventID: "4771"` |
+| 4776 | `data.win.system.eventID: "4776"` |
+| 4778 | `data.win.system.eventID: "4778"` |
+| 4779 | `data.win.system.eventID: "4779"` |
+| 4800 | `data.win.system.eventID: "4800"` |
+| 4801 | `data.win.system.eventID: "4801"` |
+
+- `rule.id: "100145"` finds off-hours Administrator success.
+- `rule.id: "100148"` finds correlated off-hours bad-password failures.
+- `data.win.system.eventID: "4624" AND data.win.eventdata.logonType: "10"` isolates remote interactive logons.

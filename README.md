@@ -119,7 +119,7 @@ A complete, live home SOC: **Wazuh 4.14.5 SIEM** (Docker on Kali Linux) monitori
 | 👤 Account Management (27/27) | [02 — Account Management 27 Events](./Wazuh-Home-SOC-Lab/02-Account-Management-27-Events/) | All 27 Windows Account Management Event IDs (`4720`–`4781`) tested in Wazuh with rule/level verdicts and 75 screenshots |
 | 🧩 Custom Rule Engineering | [03 — Custom Detection Rules](./Wazuh-Home-SOC-Lab/03-Custom-Detection-Rules/) | 5 hands-on rule-engineering & tuning labs: privileged group monitoring (`100105`), noisy rule tuning & SID `-500` rename-evasion fix (`100109`/`100110`), logon splitting (`100113`/`100114`), off-hours logons (`100115`/`100116`) |
 | 📋 Audit Policy Setup | [04 — Audit Policy Setup](./Wazuh-Home-SOC-Lab/04-Audit-Policy-Setup/) | Closing fresh Windows Server 2022 logging blind spots (`4688`, `4672`, Object Access, Firewall) with idempotent `auditpol` commands |
-| 🔐 Logon & Auth (5/14 Active) | [05 — Logon & Authentication 14 Events](./Wazuh-Home-SOC-Lab/05-Logon-and-Authentication-14-Events/) | Completed `4624`, `4625`, `4768`, `4769`, `4771` end-to-end in Wazuh; remaining 9 events actively in progress |
+| 🔐 Logon & Auth (14/14 mapped) | [05 — Logon & Authentication 14 Events](./Wazuh-Home-SOC-Lab/05-Logon-and-Authentication-14-Events/) | Windows Security events mapped to Wazuh with lab screenshots, rule evidence and completed revision sheets |
 | 📖 Custom Rules Reference | [06 — Custom Detection Rules Reference](./Wazuh-Home-SOC-Lab/06-Custom-Detection-Rules-Reference/) | **34 documented custom Wazuh rules (`100100`–`100140`)**, MITRE ATT&CK mappings, 4-Tier LSASS Defense Hierarchy, and Rule Shadowing Map |
 
 **Key Engineering Lessons:** Fixing a 775-hit `VBoxService.exe` LSASS false-positive storm without blinding real credential dumping (`100103` → `100127` → `100128` → `100129`), mapping Wazuh rule shadowing (`60141`, `60106`, `92653`, `60122`), fixing username-rename evasion with SID `-500`, and tuning Wazuh's own SCA `secedit` self-scan alerts (`92066`).
@@ -150,7 +150,8 @@ A complete, live home SOC: **Wazuh 4.14.5 SIEM** (Docker on Kali Linux) monitori
 - [x] 20 Core Detection Labs (Account Management, Chained Attacks, L1 Triage SOP, & 13 Kerberos/AD/ACL Attack & Defense Labs)
 - [x] 35 Custom Wazuh Detection & Tuning Rules (`100100`–`100142`) + Shadowing Map & 4-Tier LSASS Hierarchy
 - [x] All 27 Windows Account Management Events verified end-to-end in Wazuh
-- [ ] Complete remaining Logon & Authentication Events (`5/14` done) & pass all 95+ Windows/Sysmon events through Wazuh
+- [x] Map all 14 Logon & Authentication events in Wazuh
+- [ ] Continue validating the remaining Windows and Sysmon categories
 - [ ] Publish structured Medium / Dev.to technical blogs on Wazuh detection engineering
 - [ ] SIEM: Splunk, Snort & Malware analysis basics
 
