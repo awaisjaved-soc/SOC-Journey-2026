@@ -131,7 +131,7 @@ A failed logon never creates a session, so Windows records the 4625 as a network
 
 100113 catches the **Administrator account** only. It does **not** catch a normal account that happens to be a member of a privileged group — `svc-chain02` is in `Domain-Admins-Custom`, but its own SID ends in `-1141`, so 100113 does not fire for it and 100114 does (calling it "normal"). That is wrong for the chain scenario, and the reason is structural: **group membership is not a field on the 4624 event**. The event knows who logged on, not what groups they belong to.
 
-The proper fix is a correlation rule on **4672** (Special Privileges Assigned to New Logon): when a privileged-group member logs on, Windows fires 4672 with the same Logon ID. Chaining 4624 to a recent 4672 for the same Logon ID would catch every privileged logon, group membership included. That is the follow-up — it needs the 4672 rule ID verified first (Phase 2 sheet, still "verify in lab").
+The proper fix is a correlation rule on **4672** (Special Privileges Assigned to New Logon): when a privileged-group member logs on, Windows fires 4672 with the same Logon ID. Chaining 4624 to a recent 4672 for the same Logon ID would catch every privileged logon, group membership included. Event 4672 was observed under rule 67028. The correlation is a separate tuning proposal.
 
 ## Test evidence
 
@@ -203,3 +203,8 @@ data.win.system.eventID: 4624 AND data.win.eventdata.targetUserName: svc-chain02
 ```
 
 Add `targetUserName`, `logonType`, and `ipAddress` as Discover columns (via the Columns panel) to see names per row — typing field names in the search bar does not create a column. Full dashboard tips live in [Detection-Commands.md](../Detection-Commands.md).
+
+
+## Phase 2 follow-up
+
+Rule 100145 was confirmed in live off-hours Administrator success alerts. Type 2, 3 and 10 can be tracked in separate dashboard searches.
