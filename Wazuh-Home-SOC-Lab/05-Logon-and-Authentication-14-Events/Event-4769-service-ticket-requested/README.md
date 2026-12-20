@@ -97,3 +97,8 @@ Get-WinEvent -FilterHashtable @{LogName='Security'; Id=4769} -MaxEvents 5 | ForE
 1. **Machine Accounts vs User Accounts:** Machine account SPNs (e.g. `HOST/computer$`) have 128-character random passwords that rotate every 30 days and cannot be cracked. Kerberoasting attacks specifically filter for **user-account SPNs**.
 2. **RC4 vs AES:** Modern Active Directory environments should disable RC4 domain-wide. Any 4769 with `TicketEncryptionType: 0x17` in an environment running Windows Server 2016+ warrants an immediate SOC investigation.
 3. **Threshold Alerting:** Legitimate applications request service tickets intermittently. Attackers enumerate all SPNs and request tickets in a tight time window (e.g., >10 service tickets within 60 seconds).
+
+
+## Phase 2 false-positive finding
+
+Rule 100132 also fired on the ordinary RDP-adjacent 4769, record 35983. Transited Services was empty. The delegation label overstates the available evidence for that sample. The live rule has not been tuned because an authentic positive event for its Administrator scope is still needed.
