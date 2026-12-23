@@ -1,6 +1,6 @@
 # 🏠 Wazuh Home SOC Lab
 
-A complete, working home Security Operations Center: **Wazuh 4.14.5 SIEM** (Docker, on Kali Linux) monitoring a **Windows Server 2022 domain controller** (`soclab.local`) — an A→Z build guide, seven hands-on detection labs, and a 27-event account-management deep dive. Every attack simulated, every event captured, every alert triaged.
+A complete, working home Security Operations Center: **Wazuh 4.14.5 SIEM** (Docker, on Kali Linux) monitoring a **Windows Server 2022 domain controller** (`soclab.local`) — an A→Z build guide, seven hands-on detection labs, and a 27-event account-management deep dive. The guides distinguish live alerts, replayed samples, and tests that remain pending.
 
 Built October 2026 as the SIEM phase of my SOC Analyst journey. This lab is designed to keep growing — new folders land here as new detections, rules, and scenarios are built.
 
@@ -34,7 +34,9 @@ Built October 2026 as the SIEM phase of my SOC Analyst journey. This lab is desi
 | 06 | [Rogue Admin: The Chain as a Purple-Team Story](01-Core-Detection-Labs/01-Account-Management-Event-Detection-Labs/06-Rogue-Admin-Purple-Team/) | Lab 05 retold as one attack story, then broken step by step — evasion, what still catches it, and re-tests | 4720, 4728, 4624, 4688, 1102 |
 | 07 | [Alert Triage SOP](01-Core-Detection-Labs/01-Account-Management-Event-Detection-Labs/07-Alert-Triage-SOP/) | What the analyst does when an alert arrives — one triage flow, per-alert playbooks, severity ranking, escalation criteria, and what to record | 4720, 4728, 4624, 4688, 1102, 4738 |
 | 08 | [Logon & Authentication: 14 Events Mapped to Wazuh](05-Logon-and-Authentication-14-Events/) | All 14 events mapped with lab evidence, custom rule status and revision sheets | 4624–4801 (14 selected Security events) |
-| 09 | [Custom Detection Rules — Master Reference](06-Custom-Detection-Rules-Reference/) | One file per rule for all 18 custom rules (100100–100117): exact XML, purpose, line-by-line explanation, shadowing map, test evidence or test plan, DQL query, MITRE mapping | 4624, 4625, 4720, 4728, 4738, 4768, 4769, 7045, 1102 |
+| 09 | [Custom Detection Rules — Master Reference](06-Custom-Detection-Rules-Reference/) | One file per documented custom rule, including policy-change rules 100149–100157: exact XML, purpose, line-by-line explanation, shadowing map, test evidence or test plan, DQL query, MITRE mapping | 4624, 4625, 4720, 4728, 4738, 4768, 4769, 7045, 1102 |
+
+| 10 | [Audit & Policy Change Events](07-Audit-and-Policy-Change-Events/) | Policy changes and audit coverage, including evidence and pending tests | 1100, 1102, 4704–4707, 4713, 4717–4719, 4739, 4906, 4907 |
 
 ## How to use this repo
 

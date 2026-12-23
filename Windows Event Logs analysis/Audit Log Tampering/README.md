@@ -2,7 +2,7 @@
 
 **Focus:** Anti-Forensics / Log Tampering / Policy Manipulation  
 **Lab Environment:** Windows Server 2022 — TECHCORP / techcorp.local  
-**Total Events:** 9
+**Total Events:** 13
 
 ---
 
@@ -10,7 +10,7 @@
 
 Every previous category documented in this repository covers events that fire when an attacker **does** something (process creation, service installation, registry modification, WMI persistence, etc.).
 
-This category is different. These events fire when an attacker tries to **undo the evidence** of what they did.
+These events document changes to audit logs, policies, privileges and trusts. They can reflect authorized administration or malicious activity; the event alone does not establish intent.
 
 After an attacker has run commands, created persistence, or moved laterally, they often attempt to blind defenders by:
 
@@ -21,7 +21,7 @@ After an attacker has run commands, created persistence, or moved laterally, the
 - Weakening domain policies
 - Creating or removing domain trusts
 
-This is called **anti-forensics**. It is one of the strongest indicators that you are dealing with a skilled attacker rather than simple malware. Script kiddies rarely clean up. APT groups almost always do.
+Some changes can support anti-forensics. Investigate the actor, affected setting and operational context before deciding whether the change is suspicious.
 
 The events in this category answer one critical question during an incident:
 
@@ -37,6 +37,10 @@ If the answer is yes, the severity of the incident increases significantly. You 
 |----------|------|----------|------------|
 | [1102](./Event-1102_Audit-Log-Cleared/) | Audit Log Cleared | 🔴 Critical | ✅ Generated |
 | [1100](./Event-1100_Event-Log-Service-Stopped/) | Event Log Service Stopped | 🔴 Critical | ⚠️ Protected on modern Windows |
+| [4704](./Event-4704_User-Right-Assigned/) | User Right Assigned | 🟠 Investigate | ✅ Generated (SOCLAB) |
+| [4705](./Event-4705_User-Right-Removed/) | User Right Removed | 🟠 Investigate | ✅ Generated (SOCLAB) |
+| [4717](./Event-4717_Logon-Right-Granted/) | Logon Right Granted | 🟠 Investigate | ✅ Generated (SOCLAB) |
+| [4718](./Event-4718_Logon-Right-Removed/) | Logon Right Removed | 🟠 Investigate | ✅ Generated (SOCLAB) |
 | [4719](./Event-4719_Audit-Policy-Changed/) | System Audit Policy Changed | 🔴 High | ✅ Generated |
 | [4739](./Event-4739_Domain-Policy-Changed/) | Domain Policy Changed | 🔴 High | ✅ Generated (DC only) |
 | [4907](./Event-4907_Audit-Settings-Object-Changed/) | Audit Settings on Object Changed | 🟠 High | ✅ Generated |
@@ -97,7 +101,7 @@ Phase 4 — Domain-level persistence / impact
 
 | Priority | Event | Recommended Action |
 |----------|-------|--------------------|
-| 🔴 Immediate | 1102 | Assume compromise. Investigate everything before the clear. |
+| 🔴 Immediate | 1102 | Investigate who cleared the log, why, and the timeline before the clear. |
 | 🔴 Immediate | 1100 | Logging stopped mid-session — examine the blind spot. |
 | 🔴 Immediate | 4706 | New domain trust — verify with domain admins immediately. |
 | 🔴 High | 4719 | Audit policy disabled — what was the attacker trying to hide? |
@@ -118,6 +122,18 @@ Category4-Audit-Log-Tampering/
 │
 ├── Event-1102_Audit-Log-Cleared/
 ├── Event-1100_Event-Log-Service-Stopped/
+├── Event-4704_User-Right-Assigned/
+├── Event-4705_User-Right-Removed/
+├── Event-4717_Logon-Right-Granted/
+├── Event-4718_Logon-Right-Removed/
+├── Event-4704_User-Right-Assigned/
+├── Event-4705_User-Right-Removed/
+├── Event-4717_Logon-Right-Granted/
+├── Event-4718_Logon-Right-Removed/
+├── Event-4704_User-Right-Assigned/
+├── Event-4705_User-Right-Removed/
+├── Event-4717_Logon-Right-Granted/
+├── Event-4718_Logon-Right-Removed/
 ├── Event-4719_Audit-Policy-Changed/
 ├── Event-4739_Domain-Policy-Changed/
 ├── Event-4907_Audit-Settings-Object-Changed/

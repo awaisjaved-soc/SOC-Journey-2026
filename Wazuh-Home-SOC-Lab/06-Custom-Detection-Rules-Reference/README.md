@@ -55,6 +55,16 @@ The rule pack that ships these rules to the manager lives in the goals workspace
 | [100147](Rule-100147-Workstation-Unlocked.md) | 3 | 4801 | Workstation unlock | LIVE OBSERVED | Phase 2 |
 | [100148](Rule-100148-Off-Hours-Password-Guessing.md) | 11 | 4625 | Repeated off-hours bad-password failures | REPLAY VERIFIED | Phase 2 |
 
+| [100149](Rule-100149-Audit-Setting-Enabled.md) | 8 | 4719 | Audit Setting Enabled | LIVE OBSERVED | Audit and Policy Change |
+| [100150](Rule-100150-Kerberos-Policy-Changed.md) | 8 | 4713 | Kerberos Policy Changed | LIVE OBSERVED | Audit and Policy Change |
+| [100151](Rule-100151-Logon-Right-Granted.md) | 8 | 4717 | Logon Right Granted | LIVE OBSERVED | Audit and Policy Change |
+| [100152](Rule-100152-Logon-Right-Removed.md) | 8 | 4718 | Logon Right Removed | LIVE OBSERVED | Audit and Policy Change |
+| [100153](Rule-100153-Audit-Setting-Removed.md) | 8 | 4719 | Audit Setting Removed | LIVE OBSERVED | Audit and Policy Change |
+| [100154](Rule-100154-User-Right-Assigned.md) | 8 | 4704 | User Right Assigned | LIVE OBSERVED | Audit and Policy Change |
+| [100155](Rule-100155-User-Right-Removed.md) | 8 | 4705 | User Right Removed | LIVE OBSERVED | Audit and Policy Change |
+| [100156](Rule-100156-Domain-Policy-Changed.md) | 8 | 4739 | Domain Policy Changed | LIVE OBSERVED | Audit and Policy Change |
+| [100157](Rule-100157-CrashOnAuditFail-Changed.md) | 8 | 4906 | CrashOnAuditFail Changed | LIVE OBSERVED | Audit and Policy Change |
+
 **Status meanings:**
 - **TESTED** — the rule fired on a generated event in the lab, and the alert was observed in Threat Hunting. The file records when and what fired.
 - **UNTESTED** — the rule is written from Wazuh's documented syntax and has not been run in the lab yet. The file carries a test plan, not test evidence. Do not treat it as verified detection.
