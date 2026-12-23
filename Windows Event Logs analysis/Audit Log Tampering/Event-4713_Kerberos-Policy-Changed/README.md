@@ -37,7 +37,7 @@ Attackers with Domain Admin access may modify Kerberos policy to extend ticket l
 
 ### Why This Matters
 
-Extending Kerberos ticket lifetime is a classic post-exploitation technique. It allows the attacker to maintain access even after the legitimate user changes their password, because the already-issued ticket remains valid until its (now very long) lifetime expires.
+An unexpectedly extended ticket lifetime warrants investigation. A policy change does not retroactively extend the expiration timestamp of tickets already issued; assess each ticket and the surrounding authentication context.
 
 Event 4713 only fires on the **Domain Controller** where the policy change is processed.
 
@@ -188,7 +188,7 @@ net accounts /domain
 
 ### Practical Investigation Tip
 
-When you see Event 4713, do not spend time manually converting hex values. Immediately check the current live policy on the Domain Controller with `net accounts /domain` or by opening the Default Domain Policy. This tells you the real current values faster and more reliably.
+When you see Event 4713, do not spend time manually converting hex values. Check the effective Kerberos policy on the domain controller and compare it with the applied domain GPO. The event captures new and old values; opening a GPO alone does not prove that it is effective.
 
 ### Risk Table
 
@@ -204,3 +204,31 @@ When you see Event 4713, do not spend time manually converting hex values. Immed
 - **T1558** — Steal or Forge Kerberos Tickets
 - **T1550.003** — Use Alternate Authentication Material: Pass the Ticket
 - **T1484.001** — Domain Policy Modification: Group Policy Modification
+
+
+---
+
+## SOCLAB DC evidence — December 2026
+
+The SOCLAB DC recorded policy changes after Authentication Policy Change success auditing was enabled. Group Policy application and audit settings must be checked separately; some policy fields are encoded in 100-nanosecond intervals.
+
+![Lab evidence from source 4713/Screenshot_4.png.](images/4713-Screenshot_4.png)
+
+*Lab evidence from source 4713/Screenshot_4.png.*
+
+![Lab evidence from source 4713/Screenshot_5.png.](images/4713-Screenshot_5.png)
+
+*Lab evidence from source 4713/Screenshot_5.png.*
+
+![Lab evidence from source 4713/Screenshot_12.png.](images/4713-Screenshot_12.png)
+
+*Lab evidence from source 4713/Screenshot_12.png.*
+
+![Lab evidence from source 4713/Screenshot_13.png.](images/4713-Screenshot_13.png)
+
+*Lab evidence from source 4713/Screenshot_13.png.*
+
+
+![Event Viewer: Kerberos policy change after application](images/4719-Screenshot_9.png)
+
+*SOCLAB DC record showing a Kerberos policy change.*
