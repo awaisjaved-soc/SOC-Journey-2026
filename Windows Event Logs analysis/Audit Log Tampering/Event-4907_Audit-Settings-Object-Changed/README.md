@@ -257,3 +257,14 @@ When you find a 4907 showing a SACL was removed from a sensitive object, your im
 
 - **T1562.002** — Impair Defenses: Disable Windows Event Logging
 - **T1070** — Indicator Removal on Host
+
+
+---
+
+## SOCLAB DC evidence — December 2026
+
+The test changed a folder SACL. The recorded descriptor belongs to a lab folder; this is auditing configuration, not a discretionary permission change.
+
+![Lab evidence from source 4906/Screenshot_12.png.](images/4906-Screenshot_12.png)
+
+*Lab evidence from source 4906/Screenshot_12.png.*
