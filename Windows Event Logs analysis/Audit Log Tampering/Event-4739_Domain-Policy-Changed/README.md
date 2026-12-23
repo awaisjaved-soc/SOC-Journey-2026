@@ -214,3 +214,18 @@ Get-WinEvent -FilterHashtable @{
 - **T1562.001** — Impair Defenses: Disable or Modify Tools
 - **T1110** — Brute Force (lockout removal enables this)
 - **T1484.001** — Domain Policy Modification: Group Policy Modification
+
+
+---
+
+## SOCLAB DC evidence — December 2026
+
+The test changed the account lockout threshold from 5 to 6 and back to 5. Inspect populated changed attributes and the actor.
+
+![Lab evidence from source 4739/Screenshot_7.png.](images/4739-Screenshot_7.png)
+
+*Lab evidence from source 4739/Screenshot_7.png.*
+
+![Lab evidence from source 4739/Screenshot_8.png.](images/4739-Screenshot_8.png)
+
+*Lab evidence from source 4739/Screenshot_8.png.*
