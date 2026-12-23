@@ -243,3 +243,18 @@ When you see `%%8448` — something was turned off. Ask immediately: what did th
 
 - **T1562.002** — Impair Defenses: Disable Windows Event Logging
 - **T1562.001** — Impair Defenses: Disable or Modify Tools
+
+
+---
+
+## SOCLAB DC evidence — December 2026
+
+Additions and removal-only changes have separate alerts. Group Policy can apply several subcategory changes together; inspect each change.
+
+![Lab evidence from source 4719/asadsdasd.png.](images/4719-asadsdasd.png)
+
+*Lab evidence from source 4719/asadsdasd.png.*
+
+![Lab evidence from source 4719/asdasdasddadsad.png.](images/4719-asdasdasddadsad.png)
+
+*Lab evidence from source 4719/asdasdasddadsad.png.*
