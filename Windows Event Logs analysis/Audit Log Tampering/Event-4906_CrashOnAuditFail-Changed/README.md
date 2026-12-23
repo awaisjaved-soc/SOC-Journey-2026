@@ -209,3 +209,18 @@ if ($val) {
 
 - **T1562.002** — Impair Defenses: Disable Windows Event Logging
 - **T1562.001** — Impair Defenses: Disable or Modify Tools
+
+
+---
+
+## SOCLAB DC evidence — December 2026
+
+The DC recorded a temporary CrashOnAuditFail change and later restoration. This setting has availability implications when security auditing fails.
+
+![Lab evidence from source 4906/Screenshot_11.png.](images/4906-Screenshot_11.png)
+
+*Lab evidence from source 4906/Screenshot_11.png.*
+
+![Lab evidence from source 4906/Screenshot_14.png.](images/4906-Screenshot_14.png)
+
+*Lab evidence from source 4906/Screenshot_14.png.*
