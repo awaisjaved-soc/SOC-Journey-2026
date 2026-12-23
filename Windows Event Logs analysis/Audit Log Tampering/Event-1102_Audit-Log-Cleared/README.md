@@ -194,3 +194,14 @@ Step 5: Escalate immediately — treat this as confirmed compromise until proven
 ### MITRE ATT&CK Reference
 
 - **T1070.001** — Indicator Removal: Clear Windows Event Logs
+
+
+---
+
+## SOCLAB DC evidence — December 2026
+
+Security log clear can be administrative or suspicious. Correlate the subject and maintenance window; clearing destroys local evidence.
+
+![Lab evidence from source 1102/Screenshot_5.png.](images/1102-Screenshot_5.png)
+
+*Lab evidence from source 1102/Screenshot_5.png.*
