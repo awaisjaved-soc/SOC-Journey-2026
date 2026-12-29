@@ -87,6 +87,20 @@ rule.id: "100159"
 
 The name-based test used renamed copies of a benign executable. The three resulting live alerts show that the collection and rule pipeline matched those names; they do not demonstrate execution or behavior of the actual security tools. The rule can also match unrelated filenames ending in the configured names and can miss renamed tools.
 
+The following commands were run by the lab owner in the isolated lab. They copy the Windows command interpreter under the three names that the rule recognizes, then launch each copy and exit. These are name-matching test samples, not the actual tools:
+
+```powershell
+copy C:\Windows\System32\cmd.exe C:\Windows\Temp\mimikatz.exe
+copy C:\Windows\System32\cmd.exe C:\Windows\Temp\rubeus.exe
+copy C:\Windows\System32\cmd.exe C:\Windows\Temp\sharphound.exe
+
+C:\Windows\Temp\mimikatz.exe /c exit
+C:\Windows\Temp\rubeus.exe /c exit
+C:\Windows\Temp\sharphound.exe /c exit
+```
+
+![Lab owner creates and runs benign name-matching test samples](images/Screenshot_22.png)
+
 ```text
 rule.id: "100158"
 ```
