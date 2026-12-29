@@ -30,8 +30,8 @@ auditpol /set /subcategory:"Process Creation" /success:enable /failure:enable
 # Without this, the CommandLine field will be empty in the event
 reg add "HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System\Audit" /v ProcessCreationIncludeCmdLine_Enabled /t REG_DWORD /d 1 /f
 
-# Step 3 – Apply policy
-gpupdate /force
+# Step 3 – Verify after policy refresh; the winning GPO may overwrite local changes
+auditpol /get /subcategory:"Process Creation"
 ```
 
 > **Why Step 2 matters:** Without enabling command line logging, Event 4688 will show the process name but the `CommandLine` field will be blank — making it nearly useless for detecting attacks.
@@ -344,3 +344,7 @@ svchost.exe → cmd.exe           (suspicious service behavior)
 | `regsvr32.exe` | Execute remote DLLs |
 | `rundll32.exe` | Execute code from DLLs |
 | `wmic.exe` | Remote execution, recon |
+
+## Wazuh lab evidence
+
+See the [Wazuh 4688 lab](../../../Wazuh-Home-SOC-Lab/08-Process-and-System-Events/Event-4688-process-created/) for token examples and custom detection evidence.
