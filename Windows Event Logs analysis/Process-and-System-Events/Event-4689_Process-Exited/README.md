@@ -12,7 +12,7 @@
 
 ## What Is This Event?
 
-Event 4689 is logged when a **process terminates**. On its own it is not very useful, but when paired with Event 4688 (Process Created), it tells you exactly how long a process ran — which is a key forensic data point.
+Event 4689 is logged when a **process terminates**. On its own it is not very useful, but when paired carefully with Event 4688 (Process Created), it can help estimate how long a process ran. Match the host, PID, process path and timestamps; PID reuse or missing events can make the pairing uncertain.
 
 **Short-lived processes** — those that start and exit within seconds — are a common malware pattern. Malware will often execute, do its job, and immediately exit to reduce its footprint and avoid detection.
 
@@ -24,8 +24,9 @@ Event 4689 requires its own separate audit policy. Run this as **Administrator**
 
 ```powershell
 # Enable Process Termination Auditing
-auditpol /set /subcategory:"Process Termination" /success:enable /failure:enable
-gpupdate /force
+auditpol /set /subcategory:"Process Termination" /success:enable
+# Verify after Group Policy refresh: a winning GPO can overwrite local settings.
+auditpol /get /subcategory:"Process Termination"
 ```
 
 ### Verify the Policy is Active
@@ -34,7 +35,7 @@ gpupdate /force
 auditpol /get /subcategory:"Process Termination"
 ```
 
-Expected output: `Process Termination   Success and Failure`
+Expected output includes `Success`. Configure the winning GPO if a refresh removes the local setting.
 
 > **Important:** If you only enabled "Process Creation" for Event 4688, Event 4689 will still NOT appear. They are separate audit subcategories and both must be enabled.
 
@@ -116,10 +117,11 @@ If you run the detection command and get no results, follow these steps:
 auditpol /get /subcategory:"Process Termination"
 ```
 
-**Step 2 – Re-enable and force update:**
+**Step 2 – Check the winning GPO and re-enable the intended setting:**
 ```powershell
-auditpol /set /subcategory:"Process Termination" /success:enable /failure:enable
-gpupdate /force
+auditpol /set /subcategory:"Process Termination" /success:enable
+# Verify after Group Policy refresh: a winning GPO can overwrite local settings.
+auditpol /get /subcategory:"Process Termination"
 ```
 
 **Step 3 – Generate the event again:**
@@ -140,7 +142,7 @@ Get-WinEvent -FilterHashtable @{LogName='Security'; Id=4689} -MaxEvents 5 | Form
 
 ### Pairing 4688 and 4689 for Timeline Analysis
 
-The real power of Event 4689 comes from combining it with 4688. The ProcessId field links both events together — same PID means same process.
+The real power of Event 4689 comes from combining it with 4688. The ProcessId field links both events together — the PID is a useful candidate link, not proof by itself; compare the host, process name and timestamps because Windows can reuse PIDs.
 
 ```powershell
 # See both process creation and termination together
@@ -216,7 +218,11 @@ Event Xml:
 
 | Scenario | Risk |
 |----------|------|
-| Process starts and exits in under 1 second | 🔴 Possible malware dropper |
-| `cmd.exe` or `powershell.exe` runs briefly then exits | 🔴 Command execution, possible C2 |
+| Process starts and exits in under 1 second | 🟡 Investigate context; many legitimate utilities are short-lived |
+| `cmd.exe` or `powershell.exe` runs briefly then exits | 🟡 Check command, parent and account; this can be normal |
 | Process exits with no matching 4688 (log gap) | 🟡 Possible log tampering |
 | Many processes starting and stopping rapidly | 🟡 Automated scanning or attack tool |
+
+## Wazuh lab evidence
+
+See the [Wazuh 4689 lab](../../../Wazuh-Home-SOC-Lab/08-Process-and-System-Events/Event-4689-process-exited/) for live process-exit alert evidence.
