@@ -37,6 +37,7 @@ Built October 2026 as the SIEM phase of my SOC Analyst journey. This lab is desi
 | 09 | [Custom Detection Rules — Master Reference](06-Custom-Detection-Rules-Reference/) | One file per documented custom rule, including policy-change rules 100149–100157: exact XML, purpose, line-by-line explanation, shadowing map, test evidence or test plan, DQL query, MITRE mapping | 4624, 4625, 4720, 4728, 4738, 4768, 4769, 7045, 1102 |
 
 | 10 | [Audit & Policy Change Events](07-Audit-and-Policy-Change-Events/) | Policy changes and audit coverage, including evidence and pending tests | 1100, 1102, 4704–4707, 4713, 4717–4719, 4739, 4906, 4907 |
+| 11 | [Process & System Events](08-Process-and-System-Events/) | Process creation and exit, Wazuh rules and evidence | 4688, 4689 |
 
 ## How to use this repo
 
