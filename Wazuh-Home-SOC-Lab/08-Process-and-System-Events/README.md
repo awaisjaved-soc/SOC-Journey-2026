@@ -10,6 +10,9 @@ This section maps process telemetry from the Windows Server 2022 domain controll
 | [4103](Event-4103-powershell-module-logging/) | PowerShell module activity | 100162, 100163 | 100162 live observed; 100163 synthetic replay only. |
 | [4104](Event-4104-powershell-script-block-logging/) | PowerShell script block | 91815 | Live process-discovery alert observed; review script context. |
 
+| [4698](Event-4698-scheduled-task-created/) | Scheduled task created | 60228 | Live alert observed; task content includes action. |
+| [4699](Event-4699-scheduled-task-deleted/) | Scheduled task deleted | 100164 | Live alert observed for DC record 47557. |
+
 Process creation and termination are separate audit subcategories. Keep success auditing enabled in the effective GPO; a policy refresh can overwrite a local `auditpol` change. Both events are potentially high-volume and are useful for investigation even when routine activity is not suspicious.
 
 The records can be investigated together using the host, process name, PID and timestamps. PID reuse and missing events can make a pairing uncertain; there is currently no deployed rule calculating process runtime.
