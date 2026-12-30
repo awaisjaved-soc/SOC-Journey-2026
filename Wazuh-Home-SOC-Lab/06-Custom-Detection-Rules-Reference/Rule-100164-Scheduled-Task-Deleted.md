@@ -14,7 +14,7 @@ The deployed rule identifies scheduled task deletion and includes task name, acc
 
 The manager was unavailable during this documentation update, so its exact XML could not be independently verified and has not been reconstructed.
 
-![Wazuh 100164 live alert](../08-Process-and-System-Events/Event-4699-scheduled-task-deleted/images/Screenshot_7.png)
+![Wazuh alert list showing rule 100164, level and description](../08-Process-and-System-Events/Event-4699-scheduled-task-deleted/images/Screenshot_8.png)
 
 ```text
 rule.id: "100164"

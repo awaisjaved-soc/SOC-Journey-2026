@@ -11,7 +11,7 @@
 
 This informational rule reports module activity from `Microsoft-Windows-PowerShell/Operational`. Review the payload, account and context; routine activity can be frequent. The exact deployed XML was not available for verification during this documentation update and is intentionally not reconstructed here.
 
-![Live Wazuh alert](../08-Process-and-System-Events/Event-4103-powershell-module-logging/images/Screenshot_11.png)
+![Wazuh alerts showing rule 100162, level and description](../08-Process-and-System-Events/Event-4103-powershell-module-logging/images/Screenshot_8.png)
 
 ```text
 rule.id: "100162"
