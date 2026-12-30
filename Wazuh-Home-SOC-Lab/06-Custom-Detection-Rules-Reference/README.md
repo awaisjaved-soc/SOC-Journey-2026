@@ -67,6 +67,8 @@ The rule pack that ships these rules to the manager lives in the goals workspace
 | [100158](Rule-100158-Named-Process-Start.md) | 10 | 4688 | Selected process-name start | LIVE OBSERVED — benign renamed-binary test | Process and System |
 | [100159](Rule-100159-Encoded-PowerShell.md) | 8 | 4688 | Encoded PowerShell start | LIVE OBSERVED — harmless lab command | Process and System |
 | [100160](Rule-100160-Process-Exited.md) | 3 | 4689 | Process exit telemetry | LIVE OBSERVED | Process and System |
+| [100162](Rule-100162-PowerShell-Module-Activity.md) | 3 | 4103 | Module activity | **LIVE OBSERVED** | Process events |
+| [100163](Rule-100163-Defender-Module-Activity.md) | 9 | 4103 | Defender-related module activity | REPLAY ONLY | Process events |
 
 **Status meanings:**
 - **TESTED** — the rule fired on a generated event in the lab, and the alert was observed in Threat Hunting. The file records when and what fired.
