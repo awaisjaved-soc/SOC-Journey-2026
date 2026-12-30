@@ -41,20 +41,24 @@ The rule pack that ships these rules to the manager lives in the goals workspace
 | [100129](Rule-100129-LSASS-Memory-Dump-or-Kerberos-Ticket-File-Created.md) | 13 | Sysmon 11 | CRITICAL: LSASS Memory Dump or Kerberos Ticket File Written to Disk | **TESTED** | Lab 15 |
 | [100130](Rule-100130-Unconstrained-Delegation-Enabled.md) | 12 | 4742 | Computer account configured with Unconstrained Delegation (`%%2093`) | **TESTED** | Lab 16 |
 | [100131](Rule-100131-DC-Machine-Account-Non-DC-Logon.md) | 12 | 4624 | Domain Controller machine account (`WIN-SOCLAB$`) logged on from non-DC IP | **TESTED** | Lab 16 |
+| [100132](Rule-100132-Kerberos-S4U2Proxy.md) | 13 | 4769 | Kerberos S4U2Proxy Detection | DEPLOYED; REVIEW | Live manager |
 | [100133](Rule-100133-Constrained-Delegation-S4U2Self.md) | 13 | 4769 | Kerberos S4U2Self: `svc-deleg` requesting TGS for delegation | **TESTED** | Lab 17 |
 | [100134](Rule-100134-Delegation-Armed-svc-deleg.md) | 12 | 4738 / 5136 | Constrained Delegation armed on `svc-deleg` | **TESTED** | Lab 17 |
 | [100135](Rule-100135-Smbexec-COMSPEC-Service-Install.md) | 13 | 7045 | `smbexec`-style COMSPEC service install | **TESTED** | Lab 17 |
 | [100136](Rule-100136-Sensitive-LDAP-Search-Filter.md) | 12 | 1644 | Sensitive LDAP search filter (`servicePrincipalName`, delegation) | **TESTED** | Lab 18 |
 | [100137](Rule-100137-Native-AD-Recon-CLI.md) | 10 | Sysmon 1 | Native Windows AD recon CLI (`net`, `nltest`, `dsquery`) | **TESTED** | Lab 18 |
+| [100138](Rule-100138-AD-Recon-Artifact.md) | 13 | Sysmon 11 | AD Reconnaissance Artifact | DEPLOYED; REVIEW | Live manager |
 | [100139](Rule-100139-PowerView-ScriptBlock-Recon.md) | 12 | 4104 | PowerView-style AD enumeration cmdlets in PowerShell ScriptBlock | **TESTED** | Lab 18 |
 | [100140](Rule-100140-RBCD-Prep-Computer-Created.md) | 10 | 4741 | RBCD Prep: Computer account created by non-admin user | **TESTED** | Lab 19 |
+| [100141](Rule-100141-RBCD-Attribute-Modified.md) | 13 | 5136 | RBCD Attribute Modified | DEPLOYED; REVIEW | Live manager |
+| [100142](Rule-100142-Sensitive-AD-ACL-Changed.md) | 12 | 5136 | Sensitive AD ACL Changed | DEPLOYED; REVIEW | Live manager |
 | [100143](Rule-100143-Explicit-Credentials-Logon.md) | 3 | 4648 | Explicit credential use | LIVE OBSERVED | Phase 2 |
 | [100144](Rule-100144-NTLM-Credential-Validation-Success.md) | 3 | 4776 | Successful NTLM validation | LIVE OBSERVED | Phase 2 |
+
 | [100145](Rule-100145-Off-Hours-Administrator-Logon.md) | 12 | 4624 | Off-hours built-in Administrator success | LIVE OBSERVED | Phase 2 |
 | [100146](Rule-100146-Workstation-Locked.md) | 3 | 4800 | Workstation lock | LIVE OBSERVED | Phase 2 |
 | [100147](Rule-100147-Workstation-Unlocked.md) | 3 | 4801 | Workstation unlock | LIVE OBSERVED | Phase 2 |
 | [100148](Rule-100148-Off-Hours-Password-Guessing.md) | 11 | 4625 | Repeated off-hours bad-password failures | REPLAY VERIFIED | Phase 2 |
-
 | [100149](Rule-100149-Audit-Setting-Enabled.md) | 8 | 4719 | Audit Setting Enabled | LIVE OBSERVED | Audit and Policy Change |
 | [100150](Rule-100150-Kerberos-Policy-Changed.md) | 8 | 4713 | Kerberos Policy Changed | LIVE OBSERVED | Audit and Policy Change |
 | [100151](Rule-100151-Logon-Right-Granted.md) | 8 | 4717 | Logon Right Granted | LIVE OBSERVED | Audit and Policy Change |
@@ -67,9 +71,13 @@ The rule pack that ships these rules to the manager lives in the goals workspace
 | [100158](Rule-100158-Named-Process-Start.md) | 10 | 4688 | Selected process-name start | LIVE OBSERVED — benign renamed-binary test | Process and System |
 | [100159](Rule-100159-Encoded-PowerShell.md) | 8 | 4688 | Encoded PowerShell start | LIVE OBSERVED — harmless lab command | Process and System |
 | [100160](Rule-100160-Process-Exited.md) | 3 | 4689 | Process exit telemetry | LIVE OBSERVED | Process and System |
+| [100161](Rule-100161-Named-Process-Exited.md) | 10 | 4689 | Named Process Exited | REPLAY ONLY | Live manager |
 | [100162](Rule-100162-PowerShell-Module-Activity.md) | 3 | 4103 | Module activity | **LIVE OBSERVED** | Process events |
 | [100163](Rule-100163-Defender-Module-Activity.md) | 9 | 4103 | Defender-related module activity | REPLAY ONLY | Process events |
 | [100164](Rule-100164-Scheduled-Task-Deleted.md) | 5 | 4699 | Scheduled task deletion | **LIVE OBSERVED** | Process events |
+| [100165](Rule-100165-Scheduled-Task-Enabled.md) | 5 | 4700 | Scheduled Task Enabled | LIVE OBSERVED | Live manager |
+| [100166](Rule-100166-Scheduled-Task-Disabled.md) | 5 | 4701 | Scheduled Task Disabled | LIVE OBSERVED | Live manager |
+| [100167](Rule-100167-Scheduled-Task-Modified.md) | 5 | 4702 | Scheduled Task Modified | LIVE OBSERVED | Live manager |
 
 **Status meanings:**
 - **TESTED** — the rule fired on a generated event in the lab, and the alert was observed in Threat Hunting. The file records when and what fired.
