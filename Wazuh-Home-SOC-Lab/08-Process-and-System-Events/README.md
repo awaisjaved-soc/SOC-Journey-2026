@@ -13,6 +13,9 @@ This section maps process telemetry from the Windows Server 2022 domain controll
 | [4698](Event-4698-scheduled-task-created/) | Scheduled task created | 60228 | Live alert observed; task content includes action. |
 | [4699](Event-4699-scheduled-task-deleted/) | Scheduled task deleted | 100164 | Live alert observed for DC record 47557. |
 
+| [4700](Event-4700-scheduled-task-enabled/) | Scheduled task enabled | 100165 | Live alert observed; DC record 47596. |
+| [4701](Event-4701-scheduled-task-disabled/) | Scheduled task disabled | 100166 | Live alert observed; DC record 47595. |
+
 Process creation and termination are separate audit subcategories. Keep success auditing enabled in the effective GPO; a policy refresh can overwrite a local `auditpol` change. Both events are potentially high-volume and are useful for investigation even when routine activity is not suspicious.
 
 The records can be investigated together using the host, process name, PID and timestamps. PID reuse and missing events can make a pairing uncertain; there is currently no deployed rule calculating process runtime.
