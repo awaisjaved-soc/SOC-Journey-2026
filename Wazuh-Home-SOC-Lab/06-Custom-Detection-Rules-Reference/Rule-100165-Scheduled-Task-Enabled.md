@@ -20,6 +20,8 @@ Read from the live manager: `/var/ossec/etc/rules/zz-100165-100166-task-state.xm
 
 Live DC record 47596 reached this rule during a lab task test.
 
+![Wazuh alert list showing rule 100165, level and description](../08-Process-and-System-Events/Event-4700-scheduled-task-enabled/images/Screenshot_3.png)
+
 ```text
 rule.id: "100165"
 ```
