@@ -24,6 +24,8 @@ Read from the live manager: `/var/ossec/etc/rules/zz-100167-task-modified.xml`. 
 
 Live DC record 47622 reached this rule during a lab task test.
 
+![Wazuh alert list showing rule 100167, level and description](../08-Process-and-System-Events/Event-4702-scheduled-task-modified/images/Screenshot_14.png)
+
 ```text
 rule.id: "100167"
 ```
